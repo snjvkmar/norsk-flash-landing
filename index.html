@@ -49,7 +49,7 @@ h1{font-size:clamp(36px,6vw,68px);line-height:1.05}
 
 /* Demo phone + deck */
 .phone{width:300px;max-width:100%;background:var(--ink);border-radius:44px;padding:12px}
-.deck{--deck-h:556px;--stack-top:84px;--stack-bottom:72px;position:relative;display:block;width:100%;height:var(--deck-h);border:0;padding:0;border-radius:34px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#E3EAF3;color:var(--ink);cursor:pointer;font-family:var(--display);touch-action:manipulation}
+.deck{--deck-h:556px;--stack-top:84px;--stack-bottom:72px;position:relative;display:block;width:100%;height:var(--deck-h);border:0;padding:0;border-radius:34px;overflow:hidden;user-select:none;-webkit-user-select:none;background:#E3EAF3;color:var(--ink);cursor:pointer;font-family:var(--display);touch-action:pan-y}
 .deck:focus-visible{outline:3px solid #1F6F63;outline-offset:3px}
 .chrome{position:absolute}
 .progress{left:28px;right:28px;top:12px;height:3px;border-radius:2px;background:#D3DAE4}
@@ -58,6 +58,7 @@ h1{font-size:clamp(36px,6vw,68px);line-height:1.05}
 .menu{right:11px;top:27px;width:32px;height:32px;border-radius:50%;background:#D6DDE7;display:flex;align-items:center;justify-content:center}
 .stack{position:absolute;left:9px;right:9px;top:var(--stack-top);bottom:var(--stack-bottom);display:block}
 .card{position:absolute;left:0;right:0;top:0;bottom:12px;border-radius:20px;background:#FFFFFF;border:1px solid #D3D8E0;box-shadow:0 8px 22px rgba(20,33,61,0.13);display:block}
+.badge{position:absolute;left:50%;top:16px;margin-left:-52px;width:104px;box-sizing:border-box;text-align:center;padding:8px 0;border-radius:999px;background:#1F6F63;color:#FFFFFF;font-size:13px;font-weight:700;opacity:0;pointer-events:none;z-index:2}
 .card.far{transform:translateY(9px) rotate(-2.5deg) scale(0.93);background:#F1F3F7}
 .card.under{transform:translateY(5px) rotate(1.5deg)}
 .face{position:absolute;inset:6px;border:1px solid #D3DEEA;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 10px;text-align:center}
@@ -189,10 +190,12 @@ h2{font-size:clamp(28px,7vw,36px);line-height:1.15}
 <span data-back aria-hidden="true" class="card far"></span>
 <span data-back aria-hidden="true" class="card under"><span class="face"><span class="num" data-f="num2">7</span><span class="word" data-f="no2">en utfordring</span><span class="gloss" data-f="en2">a challenge</span><span aria-hidden="true" class="num bottom" data-f="num2">7</span></span></span>
 <span data-top aria-live="polite" class="card"><span class="face"><span class="num" data-f="num">6</span><span class="word" data-f="no">rimelig</span><span class="gloss" data-f="en">reasonable, fairly priced</span><span aria-hidden="true" class="num bottom" data-f="num">6</span></span></span>
+<span aria-hidden="true" class="badge" data-badge>Mastered</span>
 </span>
 </button>
 </div>
-<p class="note hint"><span class="coarse">Try it: tap the card for the next word.</span><span class="fine">Try it: drag the card up or click it.</span></p>
+<p class="note hint"><span class="coarse">Try it: tap the card for the next word, swipe it left if you know it.</span><span class="fine">Try it: drag the card up or click it for the next word, drag it left if you know it.</span></p>
+<p class="note">Mastered: <strong id="mastered" style="color:#1F6F63">0</strong> of 7</p>
 </div>
 </section>
 <svg class="mountains" aria-hidden="true" viewBox="0 0 1200 140" preserveAspectRatio="none"><path d="M0 140V90L170 40l120 50 190-80 160 90 140-55 170 65 130-60 120 45v45z" fill="#C5D9E0"/><path d="M0 140v-25l230-45 190 55 210-65 220 70 190-40 160 30v20z" fill="#E6EFF2"/></svg>
@@ -200,7 +203,7 @@ h2{font-size:clamp(28px,7vw,36px);line-height:1.15}
 <div class="wrap">
 <h2>Less to tap, more words learned</h2>
 <div class="grid">
-<div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg><h3>Swipe up for the next word</h3><p>One gesture, one card. No menus between you and the next word.</p></div>
+<div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg><h3>Swipe up for the next word</h3><p>One gesture, one card. No menus between you and the next word.</p></div><div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg><h3>Swipe left when you know it</h3><p>Mastered words leave your deck and never come back, so every card is one you still need.</p></div>
 <div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg><h3>Norwegian and English together</h3><p>Both appear on the same card, so you never have to flip it.</p></div>
 <div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-5H4zM10 20h4V9h-4zM16 20h4V4h-4z"/></svg><h3>Made for B1–B2</h3><p>1,000 intermediate words, for learners who are past the basics.</p></div>
 <div class="feature"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F5C73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><h3>No categories to pick</h3><p>One stream of words. Open the app and start.</p></div>
@@ -242,46 +245,54 @@ const deck = document.getElementById('deck');
 const top_ = deck.querySelector('[data-top]');
 const backs = deck.querySelectorAll('[data-back]');
 const back = backs[backs.length - 1];
+const badge = deck.querySelector('[data-badge]');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let i = 0, y = null, busy = false, swiped = false;
+let pos = 0, done = [], x = 0, y = null, kind = '', busy = false, swiped = false;
 const ease = 'transform 0.26s ease, opacity 0.26s ease';
 const set = (k, v) => deck.querySelectorAll('[data-f="' + k + '"]').forEach(el => el.textContent = v);
+const remaining = () => { const r = words.map((w, k) => k).filter(k => done.indexOf(k) < 0); return r.length ? r : words.map((w, k) => k); };
 function show() {
-  const a = i % words.length, b = (i + 1) % words.length;
+  const r = remaining(), a = r[pos % r.length], b = r[(pos + 1) % r.length];
   set('no', words[a][0]); set('en', words[a][1]); set('num', a + 6);
   set('no2', words[b][0]); set('en2', words[b][1]); set('num2', b + 6);
+  document.getElementById('mastered').textContent = done.length;
 }
-function place(transition, top, fade, under) {
-  top_.style.transition = back.style.transition = transition;
-  top_.style.transform = top; top_.style.opacity = fade; back.style.transform = under;
+function place(transition, top, fade, under, tag) {
+  top_.style.transition = back.style.transition = badge.style.transition = transition;
+  top_.style.transform = top; top_.style.opacity = fade; back.style.transform = under; badge.style.opacity = tag;
 }
-const rest = t => place(t, 'translateY(0px)', 1, 'translateY(5px) rotate(1.5deg)');
-function advance() {
+const rest = t => place(t, 'translateY(0px)', 1, 'translateY(5px) rotate(1.5deg)', 0);
+function commit(dir) {
+  if (dir === 'left') { const r = remaining(); done.push(r[pos % r.length]); if (done.length >= words.length) done = []; } else { pos++; }
+  show();
+}
+function advance(dir) {
   if (busy) return;
-  if (reduceMotion.matches) { i++; show(); return; }
+  if (reduceMotion.matches) { commit(dir); return; }
   busy = true;
-  place(ease, 'translateY(-460px) rotate(-5deg)', 0, 'translateY(0px) rotate(0deg)');
-  setTimeout(() => { i++; show(); rest('none'); busy = false; }, 260);
+  place(ease, dir === 'left' ? 'translateX(-130%) rotate(-12deg)' : 'translateY(-460px) rotate(-5deg)', 0, 'translateY(0px) rotate(0deg)', dir === 'left' ? 1 : 0);
+  setTimeout(() => { commit(dir); rest('none'); busy = false; }, 260);
 }
-// Drag-to-advance is for mouse and pen only. On touch screens the card just
-// takes taps, so a thumb landing on it can still scroll the page.
+// Touch screens only take a left swipe (and taps), so vertical drags still
+// scroll the page. Mouse and pen can also drag the card up.
 deck.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch') return;
-  y = e.clientY; swiped = false; deck.setPointerCapture(e.pointerId);
+  x = e.clientX; y = e.clientY; kind = e.pointerType; swiped = false; deck.setPointerCapture(e.pointerId);
 });
 deck.addEventListener('pointermove', e => {
   if (y === null || busy) return;
-  top_.style.transition = 'none';
-  top_.style.transform = 'translateY(' + Math.min(0, e.clientY - y) + 'px)';
+  const mx = Math.min(0, e.clientX - x), my = kind === 'touch' ? 0 : Math.min(0, e.clientY - y);
+  top_.style.transition = badge.style.transition = 'none';
+  if (-mx > -my) { top_.style.transform = 'translate(' + mx + 'px,0) rotate(' + (mx / 14) + 'deg)'; badge.style.opacity = Math.min(1, -mx / 70); }
+  else { top_.style.transform = 'translateY(' + my + 'px)'; badge.style.opacity = 0; }
 });
 deck.addEventListener('pointerup', e => {
   if (y === null) return;
-  const d = y - e.clientY; y = null;
-  if (d > 8) swiped = true;
-  if (d > 50) advance(); else rest(ease);
+  const dx = x - e.clientX, dy = kind === 'touch' ? 0 : y - e.clientY; y = null;
+  if (dx > 8 || dy > 8) swiped = true;
+  if (dx > 60 && dx > dy) advance('left'); else if (dy > 50) advance('up'); else rest(ease);
 });
 deck.addEventListener('pointercancel', () => { y = null; rest(ease); });
-deck.addEventListener('click', () => { if (swiped) { swiped = false; return; } advance(); });
+deck.addEventListener('click', () => { if (swiped) { swiped = false; return; } advance('up'); });
 
 // Install steps: put the visitor's own platform first and fold the other one.
 (function () {
